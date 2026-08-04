@@ -7,59 +7,50 @@ import '../../../core/theme/app_text_styles.dart';
 class EmotionCard extends StatelessWidget {
   final String image;
   final String title;
-  final bool isSelected;
+  final bool selected;
   final VoidCallback onTap;
 
   const EmotionCard({
     super.key,
     required this.image,
     required this.title,
-    required this.isSelected,
+    required this.selected,
     required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
     return AnimatedScale(
-      scale: isSelected ? 1.03 : 1,
-      duration: const Duration(milliseconds: 200),
-
+      duration: const Duration(milliseconds: 180),
+      scale: selected ? 1.03 : 1,
       child: Material(
         color: Colors.transparent,
-
         child: InkWell(
           borderRadius: BorderRadius.circular(AppRadius.large),
           onTap: onTap,
-
           child: AnimatedContainer(
-            duration: const Duration(milliseconds: 250),
-
-            padding: const EdgeInsets.symmetric(
-              horizontal: 16,
-              vertical: 20,
-            ),
+            duration: const Duration(milliseconds: 180),
+            padding: const EdgeInsets.all(14),
 
             decoration: BoxDecoration(
-              color: isSelected
-                  ? AppColors.primary.withOpacity(.08)
+              color: selected
+                  ? const Color(0xffEAF8F5)
                   : Colors.white,
 
-              borderRadius: BorderRadius.circular(
-                AppRadius.large,
-              ),
+              borderRadius: BorderRadius.circular(18),
 
               border: Border.all(
-                color: isSelected
+                color: selected
                     ? AppColors.primary
-                    : Colors.grey.shade300,
-                width: isSelected ? 2 : 1,
+                    : Colors.transparent,
+                width: 1.8,
               ),
 
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withOpacity(.05),
-                  blurRadius: 15,
-                  offset: const Offset(0, 5),
+                  blurRadius: 10,
+                  offset: const Offset(0, 4),
                 ),
               ],
             ),
@@ -68,56 +59,22 @@ class EmotionCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
 
-                AnimatedContainer(
-                  duration: const Duration(milliseconds: 250),
-
-                  width: 64,
-                  height: 64,
-
-                  decoration: BoxDecoration(
-                    color: isSelected
-                        ? AppColors.primary.withOpacity(.12)
-                        : Colors.grey.shade100,
-                    shape: BoxShape.circle,
-                  ),
-
-                  child: Padding(
-                    padding: const EdgeInsets.all(10),
-
-                    child: Image.asset(
-                      image,
-                      fit: BoxFit.contain,
-                    ),
-                  ),
-                ),
-
-                const SizedBox(height: 16),
-
-                Text(
-                  title,
-                  textAlign: TextAlign.center,
-                  style: AppTextStyles.body.copyWith(
-                    fontWeight: FontWeight.w600,
-                    color: isSelected
-                        ? AppColors.primary
-                        : Colors.black87,
-                  ),
+                Image.asset(
+                  image,
+                  width: 56,
+                  height: 56,
                 ),
 
                 const SizedBox(height: 10),
 
-                AnimatedOpacity(
-                  duration: const Duration(milliseconds: 250),
-                  opacity: isSelected ? 1 : 0,
-
-                  child: Container(
-                    width: 8,
-                    height: 8,
-
-                    decoration: const BoxDecoration(
-                      color: AppColors.primary,
-                      shape: BoxShape.circle,
-                    ),
+                Text(
+                  title,
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTextStyles.body.copyWith(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 12,
                   ),
                 ),
               ],

@@ -10,6 +10,7 @@ import '../../widgets/quick_menu_card.dart';
 import '../../widgets/progress_card.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../../widgets/statistic_card.dart';
+import 'package:go_router/go_router.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -112,11 +113,24 @@ class _HomePageState extends State<HomePage> {
       ),
 
       bottomNavigationBar: BottomNavbar(
-        currentIndex: currentIndex,
+        currentIndex: 0,
         onTap: (index) {
-          setState(() {
-            currentIndex = index;
-          });
+          switch (index) {
+            case 0:
+              break;
+
+            case 1:
+              context.push('/check-in');
+              break;
+
+            case 2:
+              context.push('/coping');
+              break;
+
+            case 3:
+              context.push('/profile');
+              break;
+          }
         },
       ),
     );

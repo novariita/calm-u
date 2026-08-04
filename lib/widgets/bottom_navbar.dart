@@ -17,36 +17,27 @@ class BottomNavbar extends StatelessWidget {
     return NavigationBar(
       selectedIndex: currentIndex,
       onDestinationSelected: onTap,
-
       height: 72,
-
       backgroundColor: AppColors.surface,
-
       indicatorColor: AppColors.primary.withValues(alpha: .15),
-
       elevation: 2,
-
       labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-
       destinations: const [
         NavigationDestination(
           icon: Icon(Icons.home_outlined),
           selectedIcon: Icon(Icons.home),
           label: "Home",
         ),
-
         NavigationDestination(
           icon: Icon(Icons.favorite_border_rounded),
           selectedIcon: Icon(Icons.favorite),
-          label: "Check-in",
+          label: "Check-In",
         ),
-
         NavigationDestination(
           icon: Icon(Icons.self_improvement_outlined),
           selectedIcon: Icon(Icons.self_improvement),
           label: "Coping",
         ),
-
         NavigationDestination(
           icon: Icon(Icons.person_outline),
           selectedIcon: Icon(Icons.person),

@@ -5,55 +5,31 @@ import '../../../core/theme/app_radius.dart';
 import '../../../core/theme/app_text_styles.dart';
 
 class ContinueButton extends StatelessWidget {
-  final String text;
-  final VoidCallback? onPressed;
-  final bool enabled;
+  final VoidCallback onPressed;
 
   const ContinueButton({
     super.key,
-    this.text = "Continue",
-    this.onPressed,
-    this.enabled = true,
+    required this.onPressed,
   });
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       width: double.infinity,
-      height: 58,
+      height: 56,
       child: ElevatedButton(
-        onPressed: enabled ? onPressed : null,
+        onPressed: onPressed,
         style: ElevatedButton.styleFrom(
-          backgroundColor:
-              enabled ? AppColors.primary : Colors.grey.shade300,
+          backgroundColor: AppColors.primary,
           foregroundColor: Colors.white,
-          elevation: enabled ? 4 : 0,
-          shadowColor: AppColors.primary.withOpacity(.25),
+          elevation: 0,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(
-              AppRadius.large,
-            ),
+            borderRadius: BorderRadius.circular(AppRadius.large),
           ),
         ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-
-            Text(
-              text,
-              style: AppTextStyles.body.copyWith(
-                color: Colors.white,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-
-            const SizedBox(width: 8),
-
-            const Icon(
-              Icons.arrow_forward_rounded,
-              size: 22,
-            ),
-          ],
+        child: Text(
+          "Lanjut",
+          style: AppTextStyles.button,
         ),
       ),
     );
