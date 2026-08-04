@@ -10,6 +10,9 @@ import '../../screens/checkin/checkin_page.dart';
 import '../../screens/coping/coping_page.dart';
 import '../../screens/profile/profile_page.dart';
 import '../../screens/stress_trigger/stress_trigger_page.dart';
+import '../../screens/coping_detail/coping_detail_page.dart';
+import '../../screens/reflection/reflection_page.dart';
+
 
 final GoRouter appRouter = GoRouter(
   initialLocation: '/',
@@ -63,6 +66,16 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: '/stress-trigger',
       builder: (context, state) => const StressTriggerPage(),
+    ),
+
+    GoRoute(
+      path: '/coping-detail',
+      builder: (context, state) => const CopingDetailPage(),
+    ),
+
+    GoRoute(
+      path: '/reflection',
+      builder: (context, state) => const ReflectionPage(),
     ),
   ],
 );

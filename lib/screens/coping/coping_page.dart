@@ -18,19 +18,16 @@ class CopingPage extends StatefulWidget {
 }
 
 class _CopingPageState extends State<CopingPage> {
-
-  int? selectedIndex;
+  int selectedIndex = -1;
 
   final List<CopingModel> copingList = const [
-
     CopingModel(
       icon: Icons.air,
       color: Color(0xff4FC3F7),
       title: "Latihan Napas 2 Menit",
-      description: "Tenangkan pikiran dengan teknik pernapasan 4-7-8.",
+      description: "Tenangkan pikiran dengan teknik pernapasan 4–7–8.",
       duration: 2,
     ),
-
     CopingModel(
       icon: Icons.coffee_outlined,
       color: Color(0xffF4A261),
@@ -38,13 +35,19 @@ class _CopingPageState extends State<CopingPage> {
       description: "Istirahat singkat untuk mengurangi beban mental.",
       duration: 5,
     ),
-
     CopingModel(
       icon: Icons.checklist_rounded,
       color: Color(0xff81C784),
       title: "Susun Prioritas Cepat",
       description: "Fokus pada tiga tugas utama hari ini.",
       duration: 3,
+    ),
+    CopingModel(
+      icon: Icons.spa_outlined,
+      color: Color(0xff9C6ADE),
+      title: "Relaksasi Otot Progresif",
+      description: "Lepaskan ketegangan tubuh secara bertahap.",
+      duration: 5,
     ),
   ];
 
@@ -74,20 +77,37 @@ class _CopingPageState extends State<CopingPage> {
 
               CopingList(
                 copingList: copingList,
+                selectedIndex: selectedIndex,
+                onSelected: (index) {
+                  setState(() {
+                    selectedIndex = index;
+                  });
+                },
               ),
 
-              AppSpacing.s24,
+              AppSpacing.s32,
 
               StartCopingButton(
                 onPressed: () {
 
-                  /// nanti menuju coping detail
-                  context.push('/coping-detail');
+                  if (selectedIndex == -1) {
 
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text(
+                          "Silakan pilih coping terlebih dahulu.",
+                        ),
+                      ),
+                    );
+
+                    return;
+                  }
+
+                  context.push('/coping-detail');
                 },
               ),
 
-              const SizedBox(height: 20),
+              const SizedBox(height: 12),
 
             ],
           ),
@@ -97,24 +117,25 @@ class _CopingPageState extends State<CopingPage> {
       bottomNavigationBar: BottomNavbar(
         currentIndex: 2,
         onTap: (index) {
+
           switch (index) {
 
             case 0:
-              context.push('/home');
+              context.go('/home');
               break;
 
             case 1:
-              context.push('/check-in');
+              context.go('/check-in');
               break;
 
             case 2:
               break;
 
             case 3:
-              context.push('/profile');
+              context.go('/profile');
               break;
-
           }
+
         },
       ),
     );
